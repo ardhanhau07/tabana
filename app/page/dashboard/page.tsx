@@ -2,7 +2,10 @@
 
 import { DaftarLaporan, DaftarLaporanProps } from '@/app/components/dashboard/daftar_laporan'
 import React from 'react'
-import { SidebarMenu, SidebarProps, Sidebar } from '@/app/components/common/sidebar'
+import "@radix-ui/themes/styles.css";
+import { Box, Card, Flex, Grid, Theme } from "@radix-ui/themes";
+import { Logo } from "@/app/components/common/logo";
+import { SideMenu } from '@/app/components/implement/sidemenu';
 
 interface Tab {
   title: string
@@ -51,7 +54,7 @@ export default function Dashboard() {
             children: <div></div>
         }
     ]
-    const side_menus : SidebarMenu[] = [
+    const side_menus : {menu:string, link:string}[] = [
         {
             menu: "Daftar Laporan",
             link: "#"
@@ -76,33 +79,20 @@ export default function Dashboard() {
     const [openTab, setOpenTab] = React.useState(1);
     
     return (
-        <div>
-            <Sidebar id="aaaa" menus={side_menus}>
-            </Sidebar>
-            <div className="text-sm font-medium text-center text-body ">
-                <ul className="flex mb-0 list-none flex-wrap pt-3 pb-4 flex-row">
-                    {tabs.map((tab, index) => (
-                    <li className="-mb-px mr-2 last:mr-0 flex-auto text-center" key={tab.title}>
-                        <a href={tab.link} className={"text-xs font-bold uppercase px-5 py-3 shadow-lg rounded block leading-normal " +
-                            (openTab === tab.index
-                                ? "text-white bg-foreground"
-                                : "text-black bg-background")
-                            } onClick={e => {
-                                e.preventDefault();
-                                setOpenTab(tab.index);
-                            }}
-                            >{tab.title}</a>
-                        </li>
-                    ))}
-                </ul>
-            </div>
-            <div>
-                {laporan_baru.map((lap, index) => (
-                <DaftarLaporan id={lap.id} nama={lap.nama} status={lap.status} prioritas={lap.prioritas} gambar={lap.gambar}>
-                    <div></div>
-                </DaftarLaporan>
-                ))}
-            </div>
-        </div>
+        <Theme>
+            <Flex direction={"row"}>
+            <Box>
+                <Flex direction={"column"}>
+                    <Logo isFull={true}/>
+                    <SideMenu active="Ringkasan"/>
+                </Flex>
+            </Box>
+            <Box>
+                <Card>
+                    AAA
+                </Card>
+            </Box>
+            </Flex>
+        </Theme>
     );
 }
