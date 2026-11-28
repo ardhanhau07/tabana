@@ -1,5 +1,5 @@
 import { ClipboardIcon, ExclamationTriangleIcon, TokensIcon } from "@radix-ui/react-icons"
-import { SelectableButton } from "../common/selectable_button"
+import { SelectableButton } from "../../common/selectable_button"
 import { ArrowUpRight, ClipboardList, Flag, House, LayoutPanelTop, RefreshCcw, TriangleExclamationPoint, Users } from "lucide-react"
 import { Grid, Text } from "@radix-ui/themes"
 import { CardStatus } from "./card_status"
@@ -40,11 +40,12 @@ export function SideMenu({id, active}:any){
             </Text>
             {menus.map((menu, index) => (
                 <SelectableButton
+                    key={index.toString()}
                     id={index.toString()}
                     label={menu.label}
                     active={active == menu.label}
                 >
-                    <div style={{color:active == menu.label?"orange":"gray"}}>
+                    <div id={index.toString()} style={{color:active == menu.label?"orange":"gray"}}>
                         {menu.icon}
                     </div>
                 </SelectableButton>

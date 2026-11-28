@@ -3,9 +3,12 @@
 import { DaftarLaporan, DaftarLaporanProps } from '@/app/components/dashboard/daftar_laporan'
 import React from 'react'
 import "@radix-ui/themes/styles.css";
-import { Box, Card, Flex, Grid, Theme } from "@radix-ui/themes";
+import { Box, Card, Flex, Grid, TextField, Theme } from "@radix-ui/themes";
 import { Logo } from "@/app/components/common/logo";
-import { SideMenu } from '@/app/components/implement/sidemenu';
+import { SideMenu } from '@/app/components/implement/side_menu/sidemenu';
+import { Search } from 'lucide-react';
+import SearchBar from '@/app/components/implement/top_bar/search_bar';
+import DashboardContent from './dashboard';
 
 interface Tab {
   title: string
@@ -81,17 +84,16 @@ export default function Dashboard() {
     return (
         <Theme>
             <Flex direction={"row"}>
-            <Box>
+                <Box>
+                    <Flex direction={"column"}>
+                        <Logo isFull={true}/>
+                        <SideMenu active="Ringkasan"/>
+                    </Flex>
+                </Box>
                 <Flex direction={"column"}>
-                    <Logo isFull={true}/>
-                    <SideMenu active="Ringkasan"/>
+                    <SearchBar />
+                    <DashboardContent/>
                 </Flex>
-            </Box>
-            <Box>
-                <Card>
-                    AAA
-                </Card>
-            </Box>
             </Flex>
         </Theme>
     );

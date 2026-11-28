@@ -10,16 +10,17 @@ export interface ISelectable {
 export function SelectableButton({id, active, children, label}:ISelectable){
     return (
         <Button 
+            key={id}
             id={id} color={active?"orange":"gray"} 
             variant={active?"soft":"ghost"}
             style={{display:"flex", width:"200px", justifyContent:"left"}}
             ml={active?"0":"3"}
             mb={"1"}
         >
-            <div style={{marginRight:active?"0px":"5px"}}>
+            <div id={id} style={{marginRight:active?"0px":"5px"}}>
                 {children}
             </div>
-            <div style={{textAlign:"left"}}>
+            <div id={id} style={{textAlign:"left"}}>
                 {label}
             </div>
         </Button>
