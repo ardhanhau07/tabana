@@ -56,8 +56,18 @@ export function LoginForm({
     // Mock pengecekan akun. Ganti dengan pemanggilan API autentikasi.
     await new Promise((resolve) => setTimeout(resolve, 1200));
 
-    if (id.trim().toLowerCase() === "ditolak") {
+    const normalizedId = id.trim().toLowerCase();
+    if (normalizedId === "ditolak") {
       setStatus("error");
+      return;
+    }
+
+    if (
+      normalizedId.includes("aditya") ||
+      normalizedId.includes("nasional") ||
+      normalizedId.includes("pusat")
+    ) {
+      router.push("/nasional/dashboard");
       return;
     }
 
