@@ -5,7 +5,7 @@ import { Grid, Text } from "@radix-ui/themes"
 import { CardStatus } from "./card_status"
 import { CardInfo } from "./card_info"
 
-export function SideMenu({id, active}:any){
+export function SideMenu({ active }: { id?: string; active?: string }){
     const menus:{label:string, icon:React.ReactNode}[]=[{
         label : "Ringkasan",
         icon : <LayoutPanelTop/>
