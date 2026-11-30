@@ -1,35 +1,32 @@
-import Image from 'next/image'
+import Image from "next/image";
 
-import { Avatar, Flex, Grid, Heading, Text, ThemePanel } from "@radix-ui/themes";
-
-export interface SidebarProps {
-    isFull : Boolean
+export interface LogoProps {
+  isFull?: boolean;
+  size?: number;
+  className?: string;
 }
 
-export function Logo({ isFull }:SidebarProps){
-    return (
-        <Grid align="center" columns="1" gap="1" p="2" style={{maxWidth:"250px"}}>
-            {isFull?
-                <Flex direction={"row"} gap="1">
-                    <Image
-                        src="/Logo Tabana 5.ico"
-                        width={34}
-                        height={34}
-                        alt="tabana"
-                    />
-                    <Flex direction={"column"}>
-                            <Heading size={"5"}>tabana</Heading>
-                            <Text size={"1"} color='gray'>KOORDINASI BNPB</Text>
-                    </Flex>
-                </Flex>
-                : 
-                <Image
-                    src="/Logo Tabana 5.ico"
-                    width={34}
-                    height={34}
-                    alt="Tabana"
-                />
-            }
-        </Grid>
-    )
+export function Logo({ isFull = true, size = 36, className = "" }: LogoProps) {
+  return (
+    <div className={`flex items-center gap-2.5 ${className}`}>
+      <Image
+        src="/logo-tabana.webp"
+        width={size}
+        height={size}
+        alt="Tabana"
+        className="rounded-[10px]"
+        priority
+      />
+      {isFull ? (
+        <div className="leading-none">
+          <div className="text-xl font-bold tracking-tight text-gray-900">
+            tabana
+          </div>
+          <div className="mt-1 text-[8px] font-semibold tracking-[0.18em] text-gray-500">
+            KOORDINASI BNPB
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
 }

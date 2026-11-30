@@ -2,9 +2,7 @@ import { DotFilledIcon } from "@radix-ui/react-icons"
 import { Badge, Box, Card, Flex, Grid, Heading, Text } from "@radix-ui/themes"
 import { Dot, ShieldCheck } from "lucide-react"
 
-export function CardInfo({  }:{
-    
-}){
+export function CardInfo(){
     return (
         <Box maxWidth={"180px"} m="3" >
             <Card  variant="ghost">
