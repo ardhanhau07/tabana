@@ -1,6 +1,8 @@
 import { NasionalShell } from "@/app/components/layout/nasional-shell";
 import { DetailDokumenContent } from "@/app/components/nasional/detail-dokumen-content";
 
+export const instant = false;
+
 export default async function DetailDokumenPage({
   params,
 }: {

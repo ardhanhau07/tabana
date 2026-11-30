@@ -236,12 +236,12 @@ function NasionalTopBar({ onMenuClick }: { onMenuClick: () => void }) {
       </div>
 
       <div className="flex items-center gap-5">
-        <span className="inline-flex h-[28px] items-center gap-1.5 rounded-full bg-[#f0fdf4] px-2.5 text-[13px] font-medium text-[#166534]">
+        <span className="hidden h-[28px] items-center gap-1.5 rounded-full bg-[#f0fdf4] px-2.5 text-[13px] font-medium text-[#166534] sm:inline-flex">
           <span className="size-1.5 rounded-full bg-[#16a34a]" />
           Tersinkron
         </span>
 
-        <div className="h-8 w-px bg-[#e5e7eb]" />
+        <div className="hidden h-8 w-px bg-[#e5e7eb] sm:block" />
 
         <div className="relative">
           <button
