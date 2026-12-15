@@ -79,15 +79,20 @@ const NAV_ITEMS: NavItem[] = [
 interface NasionalShellProps {
   active: NasionalMenuLabel;
   children: ReactNode;
+  syncStatus?: "online" | "offline";
 }
 
-export function NasionalShell({ active, children }: NasionalShellProps) {
+export function NasionalShell({
+  active,
+  children,
+  syncStatus = "online",
+}: NasionalShellProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <div className="flex min-h-screen bg-[#f9fafb] text-[#1f2937]">
       <div className="hidden lg:flex lg:shrink-0">
-        <NasionalSidebar active={active} />
+        <NasionalSidebar active={active} syncStatus={syncStatus} />
       </div>
 
       {menuOpen ? (
@@ -101,6 +106,7 @@ export function NasionalShell({ active, children }: NasionalShellProps) {
           <div className="absolute inset-y-0 left-0 flex">
             <NasionalSidebar
               active={active}
+              syncStatus={syncStatus}
               onNavigate={() => setMenuOpen(false)}
               onClose={() => setMenuOpen(false)}
             />
@@ -109,7 +115,10 @@ export function NasionalShell({ active, children }: NasionalShellProps) {
       ) : null}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <NasionalTopBar onMenuClick={() => setMenuOpen(true)} />
+        <NasionalTopBar
+          onMenuClick={() => setMenuOpen(true)}
+          syncStatus={syncStatus}
+        />
         <main className="min-w-0 flex-1">{children}</main>
       </div>
     </div>
@@ -118,10 +127,12 @@ export function NasionalShell({ active, children }: NasionalShellProps) {
 
 function NasionalSidebar({
   active,
+  syncStatus,
   onNavigate,
   onClose,
 }: {
   active: NasionalMenuLabel;
+  syncStatus: "online" | "offline";
   onNavigate?: () => void;
   onClose?: () => void;
 }) {
@@ -187,9 +198,21 @@ function NasionalSidebar({
         <p className="text-[13px] leading-[20px] text-[#6b7280]">
           Koordinasi lintas wilayah
         </p>
-        <span className="inline-flex h-[28px] w-fit items-center gap-1.5 rounded-full bg-[#f0fdf4] px-2.5 text-[12px] font-medium text-[#16a34a]">
-          <span className="size-[5px] rounded-full bg-[#16a34a]" />
-          Jaringan PKD terhubung
+        <span
+          className={`inline-flex h-[28px] w-fit items-center gap-1.5 rounded-full px-2.5 text-[12px] font-medium ${
+            syncStatus === "online"
+              ? "bg-[#f0fdf4] text-[#16a34a]"
+              : "bg-[#fffbeb] text-[#ea580c]"
+          }`}
+        >
+          <span
+            className={`size-[5px] rounded-full ${
+              syncStatus === "online" ? "bg-[#16a34a]" : "bg-[#ea580c]"
+            }`}
+          />
+          {syncStatus === "online"
+            ? "Jaringan PKD terhubung"
+            : "Jaringan PKD offline"}
         </span>
       </div>
 
@@ -207,7 +230,13 @@ function NasionalSidebar({
   );
 }
 
-function NasionalTopBar({ onMenuClick }: { onMenuClick: () => void }) {
+function NasionalTopBar({
+  onMenuClick,
+  syncStatus,
+}: {
+  onMenuClick: () => void;
+  syncStatus: "online" | "offline";
+}) {
   const [accountOpen, setAccountOpen] = useState(false);
 
   return (
@@ -236,9 +265,19 @@ function NasionalTopBar({ onMenuClick }: { onMenuClick: () => void }) {
       </div>
 
       <div className="flex items-center gap-5">
-        <span className="hidden h-[28px] items-center gap-1.5 rounded-full bg-[#f0fdf4] px-2.5 text-[13px] font-medium text-[#166534] sm:inline-flex">
-          <span className="size-1.5 rounded-full bg-[#16a34a]" />
-          Tersinkron
+        <span
+          className={`hidden h-[28px] items-center gap-1.5 rounded-full px-2.5 text-[13px] font-medium sm:inline-flex ${
+            syncStatus === "online"
+              ? "bg-[#f0fdf4] text-[#166534]"
+              : "bg-[#ffedd5] text-[#9a3412]"
+          }`}
+        >
+          <span
+            className={`size-1.5 rounded-full ${
+              syncStatus === "online" ? "bg-[#16a34a]" : "bg-[#b45309]"
+            }`}
+          />
+          {syncStatus === "online" ? "Tersinkron" : "Offline"}
         </span>
 
         <div className="hidden h-8 w-px bg-[#e5e7eb] sm:block" />
@@ -286,15 +325,6 @@ function NasionalTopBar({ onMenuClick }: { onMenuClick: () => void }) {
                   </p>
                 </div>
                 <div className="my-1 h-px bg-gray-100" />
-                <Link
-                  href="/dashboard"
-                  role="menuitem"
-                  onClick={() => setAccountOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] text-gray-700 hover:bg-gray-100"
-                >
-                  <LayoutDashboard className="size-4 text-gray-500" />
-                  Beralih ke PKD (Daerah)
-                </Link>
                 <Link
                   href="/profil"
                   role="menuitem"
