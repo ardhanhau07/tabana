@@ -1,13 +1,10 @@
 import { AppShell } from "@/app/components/layout/app-shell";
-import { PlaceholderContent } from "@/app/components/layout/placeholder-content";
+import { PkdEskalasiContent } from "@/app/components/pkd/eskalasi-content";
 
 export default function EskalasiPage() {
   return (
     <AppShell active="Eskalasi">
-      <PlaceholderContent
-        title="Eskalasi"
-        description="Ajukan dan pantau eskalasi ke tingkat pusat."
-      />
+      <PkdEskalasiContent />
     </AppShell>
   );
 }

@@ -1,65 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
+import { OsmMap } from "@/app/components/pkd/osm-map";
 import { LencanaSiaga, type SiagaLevel } from "./lencana-siaga";
-
-interface MapPinItem {
-  label: string;
-  left: string;
-  top: string;
-  pinSrc: string;
-}
-
-const MAP_PINS: MapPinItem[] = [
-  {
-    label: "Aceh",
-    left: "left-[39px]",
-    top: "top-[18px]",
-    pinSrc: "/assets/nasional/pin-siaga2.svg",
-  },
-  {
-    label: "Sumbar",
-    left: "left-[102px]",
-    top: "top-[76px]",
-    pinSrc: "/assets/nasional/pin-siaga2.svg",
-  },
-  {
-    label: "Jabar",
-    left: "left-[193px]",
-    top: "top-[154px]",
-    pinSrc: "/assets/nasional/pin-siaga3.svg",
-  },
-  {
-    label: "Jateng",
-    left: "left-[269px]",
-    top: "top-[162px]",
-    pinSrc: "/assets/nasional/pin-siaga2.svg",
-  },
-  {
-    label: "Kalsel",
-    left: "left-[295px]",
-    top: "top-[92px]",
-    pinSrc: "/assets/nasional/pin-siaga3.svg",
-  },
-  {
-    label: "Sulsel",
-    left: "left-[371px]",
-    top: "top-[98px]",
-    pinSrc: "/assets/nasional/pin-siaga4.svg",
-  },
-  {
-    label: "Maluku",
-    left: "left-[473px]",
-    top: "top-[95px]",
-    pinSrc: "/assets/nasional/pin-siaga4.svg",
-  },
-  {
-    label: "Papua",
-    left: "left-[631px]",
-    top: "top-[130px]",
-    pinSrc: "/assets/nasional/pin-siaga4.svg",
-  },
-];
+import {
+  NATIONAL_MAP_CENTER,
+  NATIONAL_MAP_MARKERS,
+} from "@/app/lib/government";
 
 const WILAYAH_SIAGA: { name: string; count: string; siaga: SiagaLevel }[] = [
   { name: "Aceh", count: "3 kejadian", siaga: "Siaga 2" },
@@ -88,17 +37,15 @@ const PERLU_TINJAUAN = [
 ];
 
 export function RingkasanNasionalContent() {
+  const [mapZoom, setMapZoom] = useState(4);
+
   return (
     <div className="mx-auto flex w-full max-w-[1184px] flex-col gap-4 p-4 sm:p-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-[28px] font-semibold leading-[36px] text-[#1f2937]">
+          <h1 className="text-[28px] leading-[36px] font-semibold text-[#1f2937]">
             Ringkasan nasional
           </h1>
-          <p className="text-[13px] leading-[20px] text-[#6b7280]">
-            Situasi terkini lintas wilayah dan dokumen yang membutuhkan
-            keputusan nasional.
-          </p>
         </div>
         <span className="inline-flex h-[28px] w-fit shrink-0 items-center rounded-full bg-[#f9fafb] px-2.5 text-[12px] font-medium text-[#6b7280]">
           30 Okt 2026 · 09.50 WIB
@@ -108,7 +55,7 @@ export function RingkasanNasionalContent() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="flex h-[104px] flex-col gap-1 rounded-[12px] border border-[#1f2937] bg-[#a5a6f6] p-4 text-[#1f2937]">
           <p className="text-[13px] leading-[20px]">Kejadian aktif</p>
-          <p className="text-[28px] font-semibold leading-[36px]">24</p>
+          <p className="text-[28px] leading-[36px] font-semibold">24</p>
           <p className="text-[13px] leading-[20px]">Tersebar di 12 provinsi</p>
         </div>
 
@@ -116,7 +63,7 @@ export function RingkasanNasionalContent() {
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
             Eskalasi menunggu
           </p>
-          <p className="text-[28px] font-semibold leading-[36px] text-[#1f2937]">
+          <p className="text-[28px] leading-[36px] font-semibold text-[#1f2937]">
             12
           </p>
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
@@ -128,7 +75,7 @@ export function RingkasanNasionalContent() {
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
             Wilayah Siaga 2
           </p>
-          <p className="text-[28px] font-semibold leading-[36px] text-[#1f2937]">
+          <p className="text-[28px] leading-[36px] font-semibold text-[#1f2937]">
             3
           </p>
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
@@ -140,7 +87,7 @@ export function RingkasanNasionalContent() {
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
             Warga terdampak
           </p>
-          <p className="text-[28px] font-semibold leading-[36px] text-[#1f2937]">
+          <p className="text-[28px] leading-[36px] font-semibold text-[#1f2937]">
             2.486
           </p>
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
@@ -151,107 +98,44 @@ export function RingkasanNasionalContent() {
 
       <div className="flex flex-col gap-4 xl:flex-row xl:items-start">
         <section className="flex w-full flex-col gap-2 rounded-[12px] border border-[#e5e7eb] bg-white p-4 shadow-[0px_2px_3px_rgba(31,41,55,0.05)] xl:w-[744px] xl:shrink-0">
-          <h2 className="text-[16px] font-semibold leading-none text-[#1f2937]">
+          <h2 className="text-[16px] leading-none font-semibold text-[#1f2937]">
             Sebaran kejadian nasional
           </h2>
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
             Pratinjau 8 dari 12 provinsi · 24 kejadian aktif secara nasional
           </p>
 
-          <div className="overflow-x-auto rounded-[8px] bg-[#dcecf5]">
-            <div className="relative h-[254px] w-[712px] overflow-hidden rounded-[8px] bg-[#dcecf5]">
-              <div className="absolute left-[16px] top-[8px] h-[224px] w-[680px]">
-                <img
-                  alt="Peta Kepulauan Indonesia"
-                  className="block max-w-none"
-                  src="/assets/nasional/kepulauan-indonesia.svg"
-                />
-              </div>
-
-              <div className="absolute left-[252px] top-[32px] h-[83px] w-[56px]">
-                <div className="absolute inset-[-0.2%_-0.2%_-0.39%_-0.33%]">
-                  <img
-                    alt=""
-                    className="block max-w-none"
-                    src="/assets/nasional/batas-provinsi.svg"
-                  />
-                </div>
-              </div>
-
-              <div className="absolute left-[167px] top-[171px] h-[24px] w-[132px]">
-                <div className="absolute inset-[-3.06%_-0.14%_-3.03%_-0.11%]">
-                  <img
-                    alt=""
-                    className="block max-w-none"
-                    src="/assets/nasional/jalan-lintas-jawa.svg"
-                  />
-                </div>
-              </div>
-
-              <p className="absolute left-[62px] top-[67px] text-[9px] text-[#849380]">
-                SUMATRA
-              </p>
-              <p className="absolute left-[250px] top-[44px] text-[9px] text-[#849380]">
-                KALIMANTAN
-              </p>
-              <p className="absolute left-[550px] top-[111px] text-[9px] text-[#849380]">
-                PAPUA
-              </p>
-              <p className="absolute left-[205px] top-[153px] text-[11px] italic text-[#7693a0]">
-                Laut Jawa
-              </p>
-              <p className="absolute left-[444px] top-[51px] text-[11px] italic text-[#7693a0]">
-                Laut Sulawesi
-              </p>
-
-              {MAP_PINS.map((pin) => (
-                <div
-                  key={pin.label}
-                  className={`absolute flex flex-col items-center gap-px ${pin.left} ${pin.top}`}
-                >
-                  <div className="relative flex h-[29px] w-[24px] flex-col items-center">
-                    <div className="relative h-[27px] w-[22px]">
-                      <div className="absolute inset-[-11.11%_-18.18%_-18.52%_-18.18%]">
-                        <img
-                          alt=""
-                          className="block max-w-none"
-                          src={pin.pinSrc}
-                        />
-                      </div>
-                    </div>
-                    <div className="absolute left-[5px] top-[5px] flex size-[14px] items-center justify-center rounded-[7px] bg-white">
-                      <div className="relative size-[8.5px]">
-                        <img
-                          alt=""
-                          className="block max-w-none"
-                          src="/assets/nasional/waves.svg"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <p className="text-[10px] font-semibold leading-none text-[#1f2937]">
-                    {pin.label}
-                  </p>
-                </div>
-              ))}
-
-              <div className="absolute bottom-[8px] left-[12px] flex items-center gap-1.5 rounded-[6px] bg-white p-1.5 text-[10px] leading-none">
-                <span className="font-semibold text-[#1f2937]">Indonesia</span>
-                <span className="text-[#6b7280]">
-                  / Peta wilayah ilustratif
-                </span>
-              </div>
-
-              <div className="absolute right-[12px] top-[12px] flex flex-col items-center gap-2.5 rounded-[4px] bg-white p-1.5 text-[18px] leading-none text-black">
-                <span>+</span>
-                <span>−</span>
-              </div>
-
-              <div className="absolute bottom-[8px] right-[12px]">
-                <p className="whitespace-pre text-[9px] leading-none text-[#6b7280]">
-                  {"━━━━  500 km"}
-                </p>
-              </div>
+          <div className="relative h-[254px] overflow-hidden rounded-[8px] border border-[#e5e7eb]">
+            <OsmMap
+              center={NATIONAL_MAP_CENTER}
+              zoom={mapZoom}
+              markers={NATIONAL_MAP_MARKERS}
+              showMarkerLabels
+              className="size-full"
+            />
+            <div className="absolute top-3 right-3 flex flex-col overflow-hidden rounded-[6px] border border-gray-300 bg-white shadow-sm">
+              <button
+                type="button"
+                aria-label="Perbesar peta"
+                onClick={() => setMapZoom((zoom) => Math.min(7, zoom + 1))}
+                disabled={mapZoom >= 7}
+                className="flex size-8 items-center justify-center border-b border-gray-200 text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Plus className="size-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Perkecil peta"
+                onClick={() => setMapZoom((zoom) => Math.max(3, zoom - 1))}
+                disabled={mapZoom <= 3}
+                className="flex size-8 items-center justify-center text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <Minus className="size-4" />
+              </button>
+            </div>
+            <div className="absolute bottom-2 left-2 flex items-center gap-1.5 rounded-[6px] bg-white/90 px-2 py-1 text-[10px] leading-none">
+              <span className="font-semibold text-[#1f2937]">Indonesia</span>
+              <span className="text-[#6b7280]">/ OpenStreetMap</span>
             </div>
           </div>
 
@@ -265,11 +149,11 @@ export function RingkasanNasionalContent() {
         </section>
 
         <section className="flex min-w-0 flex-1 flex-col gap-2 rounded-[12px] border border-[#e5e7eb] bg-white p-4 shadow-[0px_2px_3px_rgba(31,41,55,0.05)]">
-          <h2 className="text-[16px] font-semibold leading-none text-[#1f2937]">
+          <h2 className="text-[16px] leading-none font-semibold text-[#1f2937]">
             Status Siaga per wilayah
           </h2>
           <p className="text-[13px] leading-[20px] text-[#6b7280]">
-            Pratinjau 6 dari 12 provinsi aktif
+            6 dari 12 provinsi aktif
           </p>
 
           <div className="flex flex-col gap-2.5 pt-1">
@@ -291,35 +175,37 @@ export function RingkasanNasionalContent() {
         </section>
       </div>
 
-      <section className="flex flex-col gap-2 rounded-[12px] border border-[#e5e7eb] bg-white p-4 shadow-[0px_2px_3px_rgba(31,41,55,0.05)]">
-        <h2 className="text-[16px] font-semibold leading-none text-[#1f2937]">
-          Perlu tinjauan nasional
-        </h2>
-        <p className="text-[13px] leading-[20px] text-[#6b7280]">
-          Pratinjau 2 dari 12 dokumen menunggu · Saran AI tidak mengubah status
-          resmi
-        </p>
+      <section className="flex flex-col gap-3 rounded-[12px] border border-[#e5e7eb] bg-white p-4 shadow-[0px_2px_3px_rgba(31,41,55,0.05)]">
+        <div className="flex items-center justify-between">
+          <h2 className="text-[16px] leading-snug font-semibold text-[#1f2937]">
+            Perlu tinjauan nasional
+          </h2>
+          <span className="text-[12px] font-medium text-[#6b7280]">
+            {PERLU_TINJAUAN.length} item
+          </span>
+        </div>
 
-        <div className="grid grid-cols-1 gap-4 pt-1 md:grid-cols-2">
+        <div className="divide-y divide-[#f3f4f6] border-t border-[#f3f4f6]">
           {PERLU_TINJAUAN.map((doc) => (
             <div
               key={doc.id}
-              className="flex items-center justify-between gap-4"
+              className="flex items-center justify-between gap-4 py-3 first:pt-3.5 last:pb-1"
             >
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="text-[11px] leading-none text-[#6b7280]">
-                  {doc.meta}
-                </p>
-                <p className="text-[14px] font-semibold leading-none text-[#1f2937]">
+                <p className="truncate text-[14px] leading-snug font-semibold text-[#1f2937]">
                   {doc.title}
                 </p>
-                <p className="text-[13px] leading-[20px] text-[#6b7280]">
+                <p className="truncate text-[11.5px] leading-normal text-[#6b7280]">
+                  {doc.meta}
+                </p>
+                <p className="text-[13px] leading-[18px] text-[#4b5563]">
                   {doc.detail}
                 </p>
               </div>
+
               <Link
                 href={doc.href}
-                className="inline-flex h-[40px] shrink-0 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white px-4 text-[14px] font-semibold text-[#1f2937] transition hover:bg-gray-50"
+                className="inline-flex h-[38px] shrink-0 items-center justify-center rounded-[8px] border border-[#e5e7eb] bg-white px-4 text-[13.5px] font-semibold text-[#1f2937] transition hover:border-[#d1d5db] hover:bg-[#f9fafb] focus-visible:ring-2 focus-visible:ring-[#1f2937]/20 focus-visible:outline-none active:scale-[0.99]"
               >
                 Tinjau
               </Link>

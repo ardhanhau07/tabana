@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CircleCheck, Loader2, Send, WifiOff, X } from "lucide-react";
 import { NasionalShell } from "@/app/components/layout/nasional-shell";
+import { useCurrentDate } from "@/app/hooks/use-current-date";
 
 interface Pkd {
   name: string;
@@ -24,6 +25,7 @@ export function SinkronisasiScreen({
   initialOnline: boolean;
 }) {
   const online = initialOnline;
+  const currentDate = useCurrentDate();
   const [lastSync, setLastSync] = useState("09.30 WIB");
   const [syncing, setSyncing] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(true);
@@ -151,11 +153,7 @@ export function SinkronisasiScreen({
             label="Status sinkronisasi"
             value={online ? `Tersinkron ${lastSync}` : "Offline"}
             valueClassName={online ? "text-[#16a34a]" : "text-[#1f2937]"}
-            footnote={
-              online
-                ? "Jumat, 30 Oktober 2026"
-                : `Terakhir tersinkron ${lastSync}`
-            }
+            footnote={online ? currentDate : `Terakhir tersinkron ${lastSync}`}
           />
           <StatCard
             label="PKD terhubung"

@@ -28,10 +28,10 @@ export function ProfileContent() {
       <div className="mt-6 grid gap-6 lg:grid-cols-[400px_minmax(0,1fr)]">
         <section className="h-fit rounded-xl border border-gray-200 bg-white p-6">
           <div className="flex size-16 items-center justify-center rounded-full bg-brand-100 text-xl font-bold text-brand-600">
-            RA
+            AP
           </div>
           <h2 className="mt-4 text-[22px] font-bold tracking-tight text-gray-900">
-            Rina Anggraini
+            Aditya Pranata
           </h2>
           <span className="mt-2 flex w-full rounded-full bg-brand-100 px-3 py-1 text-xs font-medium text-brand-700">
             Pusat Komando Daerah

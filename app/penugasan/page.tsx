@@ -1,13 +1,10 @@
 import { AppShell } from "@/app/components/layout/app-shell";
-import { PlaceholderContent } from "@/app/components/layout/placeholder-content";
+import { PkdPenugasanContent } from "@/app/components/pkd/penugasan-content";
 
 export default function PenugasanPage() {
   return (
     <AppShell active="Penugasan">
-      <PlaceholderContent
-        title="Penugasan"
-        description="Kelola penugasan petugas lapangan."
-      />
+      <PkdPenugasanContent />
     </AppShell>
   );
 }

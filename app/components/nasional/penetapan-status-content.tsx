@@ -2,8 +2,16 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-import { CircleX, FileCheck2, Info, Send, Sparkles } from "lucide-react";
+import { useEffect, useState } from "react";
+import {
+  ArrowRight,
+  CircleX,
+  FileCheck2,
+  Info,
+  Send,
+  Sparkles,
+  X,
+} from "lucide-react";
 import { LencanaSiaga, type SiagaLevel } from "./lencana-siaga";
 
 interface PenetapanStatusContentProps {
@@ -30,13 +38,29 @@ export function PenetapanStatusContent({
   );
   const [rejected, setRejected] = useState(initialRejected);
   const [confirmed, setConfirmed] = useState(true);
+  const [confirmationOpen, setConfirmationOpen] = useState(false);
+
+  useEffect(() => {
+    if (!confirmationOpen) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setConfirmationOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [confirmationOpen]);
 
   function handleConfirm() {
     if (!reason.trim()) {
       setRejected(true);
+      setConfirmationOpen(false);
       return;
     }
     setRejected(false);
+    setConfirmationOpen(false);
     router.push("/nasional/status-bahaya");
   }
 
@@ -224,7 +248,7 @@ export function PenetapanStatusContent({
               </Link>
               <button
                 type="button"
-                onClick={handleConfirm}
+                onClick={() => setConfirmationOpen(true)}
                 className="inline-flex h-[40px] items-center justify-center gap-2 rounded-[8px] bg-[#f97316] px-4 text-[14px] font-semibold text-[#1f2937] transition hover:bg-[#ea580c]"
               >
                 <Send className="size-[18px]" />
@@ -313,6 +337,90 @@ export function PenetapanStatusContent({
           </section>
         </div>
       </div>
+
+      {confirmationOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/35 p-4 backdrop-blur-[1px]">
+          <section
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirmation-title"
+            aria-describedby="confirmation-details"
+            className="relative max-h-[calc(100vh-2rem)] w-full max-w-[960px] overflow-y-auto rounded-[16px] bg-white p-6 shadow-2xl sm:p-8"
+          >
+            <button
+              type="button"
+              onClick={() => setConfirmationOpen(false)}
+              aria-label="Tutup konfirmasi"
+              autoFocus
+              className="absolute right-6 top-6 rounded-md p-1 text-[#6b7280] transition hover:bg-gray-100 hover:text-[#1f2937] sm:right-8 sm:top-8"
+            >
+              <X className="size-5" />
+            </button>
+
+            <div className="flex size-16 items-center justify-center rounded-full bg-[#ffedd5] text-[#9a3412]">
+              <Send className="size-7" />
+            </div>
+
+            <h2
+              id="confirmation-title"
+              className="mt-8 pr-10 text-[24px] font-semibold leading-tight text-[#1f2937] sm:text-[32px]"
+            >
+              Tetapkan {selectedSiaga} untuk KJ-018?
+            </h2>
+
+            <div
+              id="confirmation-details"
+              className="mt-7 rounded-[12px] bg-[#f9fafb] p-5"
+            >
+              <div className="flex flex-wrap items-center gap-3">
+                <LencanaSiaga tingkat="Siaga 3" />
+                <ArrowRight className="size-5 text-[#1f2937]" />
+                <LencanaSiaga tingkat={selectedSiaga} />
+              </div>
+              <p className="mt-3 text-[16px] font-semibold text-[#1f2937]">
+                KJ-018 • Banjir Dayeuhkolot
+              </p>
+            </div>
+
+            <p className="mt-8 text-[16px] leading-[1.6] text-[#374151]">
+              {reason.trim() || "Alasan penetapan belum diisi."}
+            </p>
+
+            <div className="mt-7">
+              <h3 className="text-[16px] font-semibold text-[#1f2937]">
+                Konsekuensi penetapan
+              </h3>
+              <ul className="mt-2 space-y-2 text-[16px] leading-[1.5] text-[#374151]">
+                <li>• Notifikasi dikirim ke Pemerintah Pusat</li>
+                <li>
+                  • Peringatan dini dikirim melalui aplikasi, TV, radio, siren
+                </li>
+                <li>
+                  • Keputusan tercatat di riwayat beserta nama dan waktu Anda
+                </li>
+              </ul>
+            </div>
+
+            <div className="mt-8 flex flex-col-reverse justify-end gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => setConfirmationOpen(false)}
+                className="inline-flex h-[52px] items-center justify-center rounded-[10px] border border-[#d1d5db] bg-white px-8 text-[16px] font-semibold text-[#1f2937] transition hover:bg-gray-50"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirm}
+                className="inline-flex h-[52px] items-center justify-center gap-2 rounded-[10px] bg-[#f97316] px-8 text-[16px] font-semibold text-[#1f2937] transition hover:bg-[#ea580c]"
+              >
+                <Send className="size-5" />
+                Ya, tetapkan {selectedSiaga}
+              </button>
+            </div>
+          </section>
+        </div>
+      ) : null}
     </div>
   );
 }

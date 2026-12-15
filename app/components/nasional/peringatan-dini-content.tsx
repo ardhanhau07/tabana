@@ -80,16 +80,7 @@ export function PeringatanDiniContent() {
           <h1 className="text-[28px] font-semibold leading-[36px] text-[#1f2937]">
             Log peringatan dini
           </h1>
-          <p className="text-[13px] leading-[20px] text-[#6b7280]">
-            Jejak pengiriman pesan ke seluruh kanal · Hanya baca, bukan
-            pengiriman pesan baru.
-          </p>
         </div>
-
-        <span className="inline-flex h-[28px] w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#f9fafb] px-2.5 text-[12px] font-medium text-[#6b7280]">
-          <span className="size-[5px] rounded-full bg-[#6b7280]" />
-          30 Oktober 2026
-        </span>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -142,9 +133,6 @@ export function PeringatanDiniContent() {
             <h2 className="text-[16px] font-semibold leading-none text-[#1f2937]">
               Riwayat pengiriman per kanal
             </h2>
-            <p className="text-[12px] leading-none text-[#6b7280]">
-              Semua 5 catatan ditampilkan · Waktu dalam WIB
-            </p>
           </div>
 
           <span className="inline-flex h-[28px] shrink-0 items-center gap-1.5 rounded-full bg-[#f9fafb] px-2.5 text-[12px] font-medium text-[#6b7280]">
@@ -201,11 +189,6 @@ export function PeringatanDiniContent() {
           </div>
         </div>
       </div>
-
-      <p className="text-[13px] leading-[20px] text-[#6b7280]">
-        PD-084: aplikasi dan TV terkirim; radio menunggu; siren gagal. Catatan
-        ini tidak mengubah status bahaya atau memicu siaran baru.
-      </p>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Cross, Droplet, House, Send } from "lucide-react";
+import { OsmMap, type MapMarker } from "@/app/components/pkd/osm-map";
 
 interface LokasiItem {
   id: string;
@@ -62,6 +63,26 @@ const INITIAL_LOKASI: LokasiItem[] = [
   },
 ];
 
+function parseCoordinates(value: string) {
+  const [latitude, longitude] = value
+    .replaceAll("−", "-")
+    .split(",")
+    .map((coordinate) => Number(coordinate.trim()));
+
+  if (
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    latitude < -90 ||
+    latitude > 90 ||
+    longitude < -180 ||
+    longitude > 180
+  ) {
+    return null;
+  }
+
+  return { lat: latitude, lon: longitude };
+}
+
 export function ZonaDistribusiContent() {
   const [lokasiList, setLokasiList] = useState<LokasiItem[]>(INITIAL_LOKASI);
   const [selectedId, setSelectedId] = useState("AB-01");
@@ -69,7 +90,6 @@ export function ZonaDistribusiContent() {
 
   const selectedItem =
     lokasiList.find((item) => item.id === selectedId) ?? lokasiList[1];
-
   const [formName, setFormName] = useState(selectedItem.fullName);
   const [formJenis, setFormJenis] = useState(selectedItem.jenis);
   const [formKoordinat, setFormKoordinat] = useState(selectedItem.koordinat);
@@ -78,6 +98,35 @@ export function ZonaDistribusiContent() {
   );
   const [formStatus, setFormStatus] = useState(selectedItem.status);
   const [formCatatan, setFormCatatan] = useState(selectedItem.catatan);
+
+  const selectedCoordinates =
+    parseCoordinates(formKoordinat) ??
+    parseCoordinates(selectedItem.koordinat) ?? { lat: -6.9896, lon: 107.6245 };
+  const mapMarkers: MapMarker[] = lokasiList.flatMap((item) => {
+    const coordinates = parseCoordinates(
+      item.id === selectedItem.id ? formKoordinat : item.koordinat,
+    );
+    if (!coordinates) return [];
+
+    return [
+      {
+        ...coordinates,
+        label: item.id,
+        color:
+          item.jenis === "Evakuasi"
+            ? "#16a34a"
+            : item.jenis === "Air bersih"
+              ? "#2563eb"
+              : "#dc2626",
+        icon:
+          item.jenis === "Evakuasi"
+            ? "evacuation"
+            : item.jenis === "Air bersih"
+              ? "resource"
+              : "incident",
+      },
+    ];
+  });
 
   function selectLokasi(item: LokasiItem) {
     setSelectedId(item.id);
@@ -136,108 +185,20 @@ export function ZonaDistribusiContent() {
               Zona evakuasi Dayeuhkolot
             </h2>
 
-            <div className="overflow-x-auto rounded-[8px]">
-              <div className="relative h-[252px] w-[688px] overflow-hidden rounded-[8px] bg-[#eef2eb]">
-                <div className="absolute left-0 top-0 h-[360px] w-[800px]">
-                  <div className="absolute inset-[15%_24.2%_35%_20.6%]">
-                    <img
-                      alt=""
-                      className="block max-w-none"
-                      src="/assets/nasional/jaringan-jalan.svg"
-                    />
-                  </div>
-                </div>
-
-                <div className="absolute left-0 top-0 h-[360px] w-[800px]">
-                  <div className="absolute inset-[-2.61%_-1.46%_-3.75%_-0.81%]">
-                    <img
-                      alt=""
-                      className="block max-w-none"
-                      src="/assets/nasional/sungai-citarum.svg"
-                    />
-                  </div>
-                </div>
-
-                <p className="absolute left-[30px] top-[32px] text-[12px] font-semibold text-[#7b877a]">
-                  KABUPATEN BANDUNG
-                </p>
-                <p className="absolute left-[190px] top-[181px] text-[11px] text-[#668a9a]">
-                  Citarum
-                </p>
-
-                {/* Pin Evakuasi */}
-                <div className="absolute left-[90px] top-[136px] flex items-start">
-                  <div className="relative flex h-[58px] w-[48px] flex-col items-center">
-                    <div className="relative h-[54px] w-[44px]">
-                      <div className="absolute inset-[-11.11%_-18.18%_-18.52%_-18.18%]">
-                        <img
-                          alt=""
-                          className="block max-w-none"
-                          src="/assets/nasional/pin-evakuasi.svg"
-                        />
-                      </div>
-                    </div>
-                    <div className="absolute left-[10px] top-[10px] flex size-[28px] items-center justify-center rounded-[14px] bg-white">
-                      <House className="size-[17px] text-[#16a34a]" />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute bottom-[12px] left-[16px] flex items-center gap-2 rounded-[6px] bg-white p-2">
-                  <span className="size-1.5 rounded-full bg-[#16a34a]" />
-                  <p className="text-[11px] leading-none text-[#6b7280]">
-                    Peta operasional • Citarum
-                  </p>
-                </div>
-
-                <div className="absolute left-[140px] top-[60px] h-[145px] w-[225px]">
-                  <img
-                    alt="Zona evakuasi"
-                    className="block max-w-none"
-                    width={225}
-                    height={145}
-                    src="/assets/nasional/zona-evakuasi.png"
-                  />
-                </div>
-
-                <div className="absolute left-[390px] top-[25px] h-[90px] w-[150px]">
-                  <img
-                    alt="Zona aman"
-                    className="block max-w-none"
-                    width={150}
-                    height={90}
-                    src="/assets/nasional/zona-aman.png"
-                  />
-                </div>
-
-                <div className="absolute left-[185px] top-[70px] rounded-[4px] bg-[#fff7ed] p-[5px]">
-                  <p className="text-[11px] font-semibold leading-none text-[#9a3412]">
-                    ZE-01 · Evakuasi RW 05
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => selectLokasi(lokasiList[1])}
-                  className="absolute left-[360px] top-[98px] flex items-center gap-1.5 rounded-[8px] border border-[#2563eb] bg-[#eff6ff] p-2 transition hover:bg-blue-100"
-                >
-                  <Droplet className="size-[18px] text-[#2563eb]" />
-                  <span className="text-[11px] font-semibold leading-none text-[#2563eb]">
-                    AB-01
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => selectLokasi(lokasiList[2])}
-                  className="absolute left-[495px] top-[47px] flex items-center gap-1.5 rounded-[8px] border border-[#dc2626] bg-[#fef2f2] p-2 transition hover:bg-red-100"
-                >
-                  <Cross className="size-[18px] text-[#dc2626]" />
-                  <span className="text-[11px] font-semibold leading-none text-[#dc2626]">
-                    TM-01
-                  </span>
-                </button>
-              </div>
+            <div className="h-[252px] overflow-hidden rounded-[8px] border border-[#e5e7eb]">
+              <OsmMap
+                center={selectedCoordinates}
+                zoom={16}
+                markers={mapMarkers}
+                showMarkerLabels
+                onMarkerClick={(marker) => {
+                  const lokasi = lokasiList.find(
+                    (item) => item.id === marker.label,
+                  );
+                  if (lokasi) selectLokasi(lokasi);
+                }}
+                className="size-full"
+              />
             </div>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">

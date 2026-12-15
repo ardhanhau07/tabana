@@ -1,14 +1,17 @@
+import Link from "next/link";
 import {
-  ArrowRight,
   ClipboardCheck,
   ClipboardList,
   House,
-  MapPin,
   Send,
+  ShieldCheck,
   Sparkles,
   TriangleAlert,
   Users,
 } from "lucide-react";
+import { PKD_INCIDENTS } from "@/app/lib/pkd";
+import { OsmMap, type MapMarker } from "@/app/components/pkd/osm-map";
+import { PriorityPill } from "@/app/components/pkd/ui";
 
 const SUMMARY = [
   {
@@ -19,7 +22,7 @@ const SUMMARY = [
   },
   {
     label: "Menunggu verifikasi",
-    value: "6",
+    value: "3",
     detail: "Dari 24 laporan baru",
     icon: ClipboardCheck,
   },
@@ -32,7 +35,7 @@ const SUMMARY = [
   {
     label: "Tugas berjalan",
     value: "8",
-    detail: "4 ditampilkan di pantauan",
+    detail: "5 ditampilkan di pantauan",
     icon: Users,
   },
   {
@@ -43,172 +46,215 @@ const SUMMARY = [
   },
 ];
 
-const INCIDENTS = [
+const MARKERS: MapMarker[] = [
   {
-    id: "KJT-017",
-    name: "Longsor Pengalengan",
-    location: "Pengalengan",
-    updated: "28 Des",
-    priority: "Kritis",
-    status: "Akan diverifikasi",
+    lat: -7.1724,
+    lon: 107.5712,
+    label: "KJ-017 Longsor Pangalengan • Kritis",
+    color: "#dc2626",
+    icon: "incident",
   },
   {
-    id: "KJT-018",
-    name: "Banjir Cileuncang",
-    location: "Dayeuhkolot",
-    updated: "18m lalu",
-    priority: "Tinggi",
-    status: "42 warga perlu evakuasi",
+    lat: -6.9776,
+    lon: 107.6175,
+    label: "KJ-018 Banjir Dayeuhkolot • Tinggi",
+    color: "#f97316",
+    icon: "incident",
   },
   {
-    id: "KJT-019",
-    name: "Banjir Baleendah",
-    location: "Baleendah",
-    updated: "6d lalu",
-    priority: "Sedang",
-    status: "Air 30–50 cm, stabil",
+    lat: -7.0062,
+    lon: 107.6034,
+    label: "KJ-019 Banjir Baleendah • Sedang",
+    color: "#f59e0b",
+    icon: "incident",
+  },
+  {
+    lat: -7.0116,
+    lon: 107.5186,
+    label: "KJ-020 Pohon tumbang Soreang • Rendah",
+    color: "#16a34a",
+    icon: "incident",
   },
 ];
 
+const LEGEND = [
+  { label: "Rendah", className: "bg-green-50 text-green-700" },
+  { label: "Sedang", className: "bg-amber-50 text-amber-700" },
+  { label: "Tinggi", className: "bg-orange-50 text-orange-700" },
+  { label: "Kritis", className: "bg-red-50 text-red-700" },
+];
+
 export function DashboardContent() {
+  const priorityIncidents = PKD_INCIDENTS.slice(0, 3);
+
   return (
-    <div className="mx-auto w-full max-w-[1200px] space-y-5 p-4 sm:p-6 lg:p-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-4 p-4 sm:p-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="text-[28px] font-bold tracking-tight text-gray-900">
+          <h1 className="text-[24px] font-semibold leading-[32px] text-[#1f2937]">
             Ringkasan operasi
           </h1>
-          <p className="mt-1 text-[13px] text-gray-500">
-            Pantau situasi dan tentukan respons di Kabupaten Bandung.
-          </p>
         </div>
-        <button
-          type="button"
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-brand-500 px-4 text-[13px] font-semibold text-gray-900 transition hover:bg-brand-600"
+        <Link
+          href="/penugasan"
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-2 self-start rounded-[8px] bg-brand-500 px-4 text-[13px] font-semibold text-white transition hover:bg-brand-600"
         >
-          <Send className="size-4" />
+          <Send className="size-4" aria-hidden />
           Buat penugasan
-        </button>
+        </Link>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
         {SUMMARY.map((item) => {
           const Icon = item.icon;
           return (
             <div
               key={item.label}
-              className="rounded-xl border border-gray-200 bg-white p-4"
+              className="rounded-[12px] border border-[#e5e7eb] bg-white p-4"
             >
               <div className="flex min-h-8 items-start justify-between gap-2">
-                <p className="text-xs leading-4 text-gray-500">{item.label}</p>
-                <Icon className="mt-0.5 size-4 shrink-0 text-gray-400" />
+                <p className="text-[12px] leading-4 text-[#6b7280]">
+                  {item.label}
+                </p>
+                <Icon className="mt-0.5 size-4 shrink-0 text-[#9ca3af]" aria-hidden />
               </div>
-              <p className="mt-1 text-2xl font-bold text-gray-900">
+              <p className="mt-1 text-[24px] font-bold leading-[32px] text-[#1f2937]">
                 {item.value}
               </p>
-              <p className="mt-0.5 text-[11px] text-gray-500">{item.detail}</p>
+              <p className="mt-0.5 text-[11px] leading-4 text-[#6b7280]">
+                {item.detail}
+              </p>
             </div>
           );
         })}
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-3">
-        <section className="rounded-xl border border-gray-200 bg-white p-4 lg:col-span-2">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h2 className="text-sm font-semibold text-gray-900">
-                Peta situasi
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <section className="rounded-[12px] border border-[#e5e7eb] bg-white p-4">
+          <div>
+            <h2 className="text-[15px] font-semibold leading-[22px] text-[#1f2937]">
+              Peta situasi
+            </h2>
+            <p className="mt-0.5 text-[12px] leading-[18px] text-[#6b7280]">
+              4 kejadian aktif • 2 prioritas tinggi yang telah ditetapkan PKD
+            </p>
+          </div>
+
+          <OsmMap
+            center={{ lat: -7.055, lon: 107.588 }}
+            zoom={10}
+            markers={MARKERS}
+            className="mt-3 h-[230px] w-full rounded-[8px] border border-[#e5e7eb]"
+          />
+
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-medium text-[#6b7280]">
+              Legenda:
+            </span>
+            {LEGEND.map((item) => (
+              <span
+                key={item.label}
+                className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${item.className}`}
+              >
+                <span className="size-1.5 rounded-full bg-current" />
+                {item.label}
+              </span>
+            ))}
+            <span className="ml-auto text-[10px] text-[#9ca3af]">
+              Peta OpenStreetMap • posisi ilustratif
+            </span>
+          </div>
+        </section>
+
+        <div className="flex min-w-0 flex-col gap-3">
+          <section className="rounded-[12px] border border-brand-300 bg-white p-4 shadow-[0px_2px_3px_rgba(31,41,55,0.05)]">
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="size-4 text-brand-600" aria-hidden />
+              <h2 className="text-[14px] font-semibold text-[#1f2937]">
+                Rekomendasi AI
               </h2>
-              <p className="mt-0.5 text-xs text-gray-500">
-                4 kejadian aktif • 2 prioritas tinggi
+              <span className="rounded bg-brand-100 px-1.5 py-0.5 text-[9px] font-bold tracking-wide text-[#9a3412]">
+                AI
+              </span>
+            </div>
+            <p className="mt-2.5 text-[13px] font-semibold leading-[20px] text-[#1f2937]">
+              Tinjau usulan Kritis untuk KJ-017
+            </p>
+            <p className="mt-1.5 text-[12px] leading-[19px] text-[#6b7280]">
+              Air 80–120 cm, 42 warga belum dievakuasi dan akses utama terputus.
+            </p>
+            <p className="mt-2 text-[11px] leading-[18px] text-[#6b7280]">
+              Dasar: LP-0241 &amp; LP-0243 • Terverifikasi 09.20
+            </p>
+          </section>
+
+          <section className="rounded-[12px] border border-[#e5e7eb] bg-white p-4">
+            <div className="flex items-start gap-2">
+              <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
+              <p className="text-[12px] leading-[19px] text-[#6b7280]">
+                <span className="font-semibold text-[#1f2937]">
+                  3 laporan perlu verifikasi.
+                </span>{" "}
+                Usulan ini belum mengubah prioritas atau mengirim petugas.
               </p>
             </div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-50 px-2 py-1 text-[11px] font-medium text-green-700">
-              <span className="size-1.5 rounded-full bg-green-600" />
-              Terhubung
-            </span>
-          </div>
-
-          <div
-            className="relative mt-3 h-[240px] overflow-hidden rounded-lg"
-            style={{
-              backgroundColor: "#eaf4ea",
-              backgroundImage:
-                "radial-gradient(circle at 30% 40%, rgba(34,197,94,0.16), transparent 45%), radial-gradient(circle at 72% 62%, rgba(249,115,22,0.16), transparent 42%)",
-            }}
-          >
-            <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,#cfe3cf_1px,transparent_1px),linear-gradient(to_bottom,#cfe3cf_1px,transparent_1px)] [background-size:40px_40px]" />
-            <MapPin className="absolute left-[30%] top-[36%] size-6 fill-red-500 text-red-600" />
-            <MapPin className="absolute left-[62%] top-[54%] size-6 fill-brand-500 text-brand-600" />
-            <MapPin className="absolute left-[46%] top-[70%] size-5 fill-amber-400 text-amber-500" />
-            <span className="absolute left-[34%] top-[38%] rounded-md bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 shadow-sm">
-              Pengalengan
-            </span>
-            <span className="absolute left-[66%] top-[56%] rounded-md bg-white/90 px-1.5 py-0.5 text-[10px] font-semibold text-gray-700 shadow-sm">
-              Dayeuhkolot
-            </span>
-            <span className="absolute bottom-2 left-2 rounded-md bg-white/90 px-2 py-1 text-[10px] font-medium text-gray-600 shadow-sm">
-              Kabupaten Bandung
-            </span>
-          </div>
-        </section>
-
-        <section className="rounded-xl border border-gray-200 bg-white p-4">
-          <div className="flex items-center gap-1.5">
-            <Sparkles className="size-4 text-brand-600" />
-            <h2 className="text-sm font-semibold text-gray-900">
-              Rekomendasi AI
-            </h2>
-          </div>
-          <p className="mt-2 text-[13px] font-semibold text-gray-900">
-            Tingkat sedang. Kirim unit ke KJT-018.
-          </p>
-          <p className="mt-1 text-xs leading-5 text-gray-500">
-            Air 30–50 cm. 42 warga belum dievakuasi dan akses jalan mulai
-            terputus.
-          </p>
-          <p className="mt-2 text-[11px] text-gray-400">
-            Diperbarui 4 menit lalu
-          </p>
-          <button
-            type="button"
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-3 py-1.5 text-[11px] font-semibold text-brand-700 transition hover:bg-brand-100"
-          >
-            Tinjau rekomendasi
-            <ArrowRight className="size-3.5" />
-          </button>
-        </section>
+            <Link
+              href="/prioritas"
+              className="mt-3 inline-flex h-9 items-center justify-center rounded-[8px] border border-[#d1d5db] bg-white px-3 text-[12px] font-semibold text-[#1f2937] transition hover:bg-[#f9fafb]"
+            >
+              Tinjau rekomendasi
+            </Link>
+          </section>
+        </div>
       </div>
 
-      <section className="rounded-xl border border-gray-200 bg-white p-4">
-        <h2 className="text-sm font-semibold text-gray-900">
-          Kejadian prioritas terbaru
-        </h2>
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left">
+      <section className="rounded-[12px] border border-[#e5e7eb] bg-white">
+        <div className="px-4 pb-2 pt-4">
+          <h2 className="text-[15px] font-semibold leading-[22px] text-[#1f2937]">
+            Kejadian prioritas terbaru
+          </h2>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[720px] text-left">
             <thead>
-              <tr className="border-b border-gray-100 text-[11px] text-gray-500">
-                <th className="py-2 pr-4 font-medium">Kejadian</th>
-                <th className="py-2 pr-4 font-medium">Lokasi</th>
-                <th className="py-2 pr-4 font-medium">Diperbarui</th>
-                <th className="py-2 pr-4 font-medium">Prioritas</th>
-                <th className="py-2 font-medium">Status</th>
+              <tr className="bg-[#f9fafb] text-[11px] text-[#6b7280]">
+                <th className="px-4 py-2 font-normal">Kejadian</th>
+                <th className="px-4 py-2 font-normal">Lokasi</th>
+                <th className="w-[130px] px-4 py-2 font-normal">Terdampak</th>
+                <th className="w-[120px] px-4 py-2 font-normal">Prioritas</th>
+                <th className="px-4 py-2 font-normal">Kondisi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
-              {INCIDENTS.map((incident) => (
-                <tr key={incident.id} className="text-[12px] text-gray-700">
-                  <td className="py-2.5 pr-4 font-medium text-gray-900">
-                    {incident.id} — {incident.name}
+            <tbody className="divide-y divide-[#e5e7eb]">
+              {priorityIncidents.map((incident) => (
+                <tr
+                  key={incident.id}
+                  className="text-[12px] text-[#1f2937] transition hover:bg-[#f9fafb]"
+                >
+                  <td className="px-4 py-2.5">
+                    <Link
+                      href={`/kejadian/${incident.id}`}
+                      className="font-medium hover:text-brand-700"
+                    >
+                      {incident.id} • {incident.name}
+                    </Link>
                   </td>
-                  <td className="py-2.5 pr-4">{incident.location}</td>
-                  <td className="py-2.5 pr-4 text-gray-500">
-                    {incident.updated}
+                  <td className="px-4 py-2.5 text-[#6b7280]">
+                    {incident.location}
                   </td>
-                  <td className="py-2.5 pr-4">
+                  <td className="px-4 py-2.5 text-[#6b7280]">
+                    {incident.affected} jiwa
+                  </td>
+                  <td className="px-4 py-2.5">
                     <PriorityPill priority={incident.priority} />
                   </td>
-                  <td className="py-2.5 text-gray-500">{incident.status}</td>
+                  <td className="px-4 py-2.5 text-[#6b7280]">
+                    {incident.priority === "Kritis"
+                      ? "Akses desa tertutup"
+                      : incident.priority === "Tinggi"
+                        ? "42 warga perlu evakuasi"
+                        : "Air 30–50 cm, stabil"}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -216,22 +262,5 @@ export function DashboardContent() {
         </div>
       </section>
     </div>
-  );
-}
-
-function PriorityPill({ priority }: { priority: string }) {
-  const style =
-    priority === "Kritis"
-      ? "bg-red-50 text-red-700"
-      : priority === "Tinggi"
-        ? "bg-brand-50 text-brand-700"
-        : "bg-amber-50 text-amber-700";
-
-  return (
-    <span
-      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ${style}`}
-    >
-      {priority}
-    </span>
   );
 }

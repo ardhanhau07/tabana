@@ -103,7 +103,7 @@ export function ReportDetail({ id }: { id: string }) {
               Lokasi laporan
             </h2>
             <div className="mt-4">
-              <ReportMap />
+              <ReportMap reportId={report.id} />
             </div>
           </section>
         </div>

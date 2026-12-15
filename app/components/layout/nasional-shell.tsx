@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { Logo } from "@/app/components/common/logo";
+import { useCurrentDate } from "@/app/hooks/use-current-date";
 
 export type NasionalMenuLabel =
   | "Ringkasan"
@@ -44,6 +45,11 @@ const NAV_ITEMS: NavItem[] = [
     icon: LayoutDashboard,
   },
   {
+    label: "Laporan",
+    href: "/nasional/laporan",
+    icon: ClipboardList,
+  },
+  {
     label: "Antrean Eskalasi",
     href: "/nasional/antrean-eskalasi",
     icon: Files,
@@ -63,11 +69,6 @@ const NAV_ITEMS: NavItem[] = [
     label: "Peringatan Dini",
     href: "/nasional/peringatan-dini",
     icon: Radio,
-  },
-  {
-    label: "Laporan",
-    href: "/nasional/laporan",
-    icon: ClipboardList,
   },
   {
     label: "Sinkronisasi",
@@ -155,10 +156,6 @@ function NasionalSidebar({
       </div>
 
       <div className="flex flex-col gap-2">
-        <p className="text-[10px] font-semibold tracking-[1.2px] text-[#9a3412]">
-          PUSAT KOMANDO NASIONAL
-        </p>
-
         <nav className="flex flex-col gap-2">
           {NAV_ITEMS.map((item) => {
             const isActive = item.label === active;
@@ -238,6 +235,7 @@ function NasionalTopBar({
   syncStatus: "online" | "offline";
 }) {
   const [accountOpen, setAccountOpen] = useState(false);
+  const currentDate = useCurrentDate();
 
   return (
     <header className="flex h-[72px] shrink-0 items-center justify-between border-b border-[#e5e7eb] bg-white px-4 sm:px-6">
@@ -257,9 +255,7 @@ function NasionalTopBar({
             <p className="text-[13px] font-semibold text-[#1f2937]">
               Pusat Komando / Nasional
             </p>
-            <p className="text-[11px] text-[#6b7280]">
-              Jumat, 30 Oktober 2026
-            </p>
+            <p className="text-[11px] text-[#6b7280]">{currentDate}</p>
           </div>
         </div>
       </div>

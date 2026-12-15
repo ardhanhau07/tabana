@@ -5,7 +5,6 @@ import { useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 import {
   ArrowUpRight,
-  Bell,
   ChevronDown,
   ClipboardList,
   Flag,
@@ -22,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { Logo } from "@/app/components/common/logo";
+import { NotificationBell } from "@/app/components/notifications/notification-bell";
 
 interface NavItem {
   label: string;
@@ -36,7 +36,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Prioritas", href: "/prioritas", icon: Flag },
   { label: "Penugasan", href: "/penugasan", icon: Users },
   {
-    label: "Tempat Evakuasi & Sumberdaya",
+    label: "Tempat Evakuasi & Sumber Daya",
     href: "/tempat-evakuasi",
     icon: House,
   },
@@ -94,7 +94,7 @@ function AppSidebar({
   onClose?: () => void;
 }) {
   return (
-    <aside className="flex h-full w-[254px] flex-col border-r border-gray-200 bg-white">
+    <aside className="flex h-full w-[236px] flex-col border-r border-gray-200 bg-white">
       <div className="flex items-center justify-between px-5 py-4">
         <Link href="/dashboard" onClick={onNavigate}>
           <Logo size={36} />
@@ -178,7 +178,7 @@ function AppTopBar({ onMenuClick }: { onMenuClick: () => void }) {
   const [accountOpen, setAccountOpen] = useState(false);
 
   return (
-    <header className="flex h-16 shrink-0 items-center gap-4 border-b border-gray-200 bg-white px-4 sm:px-6">
+    <header className="flex h-[60px] shrink-0 items-center gap-4 border-b border-gray-200 bg-white px-4 sm:px-6">
       <button
         type="button"
         onClick={onMenuClick}
@@ -203,16 +203,7 @@ function AppTopBar({ onMenuClick }: { onMenuClick: () => void }) {
           Tersinkron
         </span>
 
-        <button
-          type="button"
-          aria-label="Notifikasi"
-          className="relative rounded-lg p-1.5 text-gray-600 hover:bg-gray-100"
-        >
-          <Bell className="size-[18px]" />
-          <span className="absolute right-1 top-1 flex size-3.5 items-center justify-center rounded-full bg-brand-500 text-[9px] font-bold text-white">
-            3
-          </span>
-        </button>
+        <NotificationBell />
 
         <div className="h-6 w-px bg-gray-200" />
 

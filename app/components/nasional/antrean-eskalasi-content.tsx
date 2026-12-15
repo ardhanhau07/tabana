@@ -146,15 +146,31 @@ export function AntreanEskalasiContent() {
         </div>
       </div>
 
+      <div className="rounded-[12px] border border-[#e5e7eb] bg-white p-4 shadow-[0px_2px_3px_rgba(31,41,55,0.05)]">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-1 flex-col gap-1">
+            <p className="text-[14px] font-semibold leading-none text-[#1f2937]">
+              {selectedDoc.id} · {selectedDoc.pkd} · {selectedDoc.sender}
+            </p>
+            <p className="text-[13px] leading-[20px] text-[#6b7280]">
+              {selectedDoc.aiSummary}
+            </p>
+          </div>
+          <Link
+            href={`/nasional/antrean-eskalasi/${selectedDoc.id}`}
+            className="inline-flex h-[40px] shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#f97316] px-4 text-[14px] font-semibold text-[#1f2937] transition hover:bg-[#ea580c]"
+          >
+            <Send className="size-[18px]" />
+            Buka detail dokumen
+          </Link>
+        </div>
+      </div>
+
       <div className="overflow-hidden rounded-[12px] border border-[#e5e7eb] bg-white">
         <div className="flex flex-col gap-1 p-4">
           <h2 className="text-[16px] font-semibold leading-none text-[#1f2937]">
             Dokumen masuk
           </h2>
-          <p className="text-[12px] leading-none text-[#6b7280]">
-            Pratinjau 4 dari 12 dokumen · 30 Oktober 2026 · Waktu masuk dalam
-            WIB
-          </p>
         </div>
 
         <div className="overflow-x-auto">
@@ -232,26 +248,6 @@ export function AntreanEskalasiContent() {
           >
             Berikutnya
           </button>
-        </div>
-      </div>
-
-      <div className="rounded-[12px] border border-[#e5e7eb] bg-white p-4 shadow-[0px_2px_3px_rgba(31,41,55,0.05)]">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <p className="text-[14px] font-semibold leading-none text-[#1f2937]">
-              {selectedDoc.id} · {selectedDoc.pkd} · {selectedDoc.sender}
-            </p>
-            <p className="text-[13px] leading-[20px] text-[#6b7280]">
-              {selectedDoc.aiSummary}
-            </p>
-          </div>
-          <Link
-            href={`/nasional/antrean-eskalasi/${selectedDoc.id}`}
-            className="inline-flex h-[40px] shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#f97316] px-4 text-[14px] font-semibold text-[#1f2937] transition hover:bg-[#ea580c]"
-          >
-            <Send className="size-[18px]" />
-            Buka detail dokumen
-          </Link>
         </div>
       </div>
     </div>

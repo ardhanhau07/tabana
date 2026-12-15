@@ -62,6 +62,24 @@ export function LoginForm({
       return;
     }
 
+    const roleId = normalizedId.replace(/[\s_-]+/g, ".");
+    if (
+      roleId === "pemerintah.daerah" ||
+      roleId === "pemda.bandung" ||
+      roleId === "pemda"
+    ) {
+      router.push("/pemerintah/daerah");
+      return;
+    }
+
+    if (
+      roleId === "pemerintah.pusat" ||
+      roleId === "maya.kusumawati"
+    ) {
+      router.push("/pemerintah/pusat");
+      return;
+    }
+
     if (
       normalizedId.includes("aditya") ||
       normalizedId.includes("nasional") ||
